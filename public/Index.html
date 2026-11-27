@@ -1,0 +1,153 @@
+<!-- language: HTML, file: public/index.html, target: Mobile WebView -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Free Fire — Exchange Coin</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="access-gate" class="gate-screen hidden" aria-live="polite">
+    <div class="gate-box">
+      <p class="gate-msg">Please open this website through our Instagram advertisement.</p>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">FREE F<span>▲</span>RE</div>
+      <div class="topbar-actions">
+        <button id="lang-btn" class="icon-btn" type="button" aria-label="Region">🌐</button>
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="Menu">☰</button>
+      </div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="hero-art" role="img" aria-label="Free Fire Exchange Coin Hero Banner">
+        <div class="trophy-crest">🏆</div>
+        <div class="squad-row">
+          <span class="fighter f1"></span>
+          <span class="fighter f2"></span>
+          <span class="fighter f3"></span>
+          <span class="fighter f4"></span>
+        </div>
+        <h1 class="exchange-title">EXCHANGE COIN</h1>
+      </div>
+      <div class="ticker-strip">
+        <div id="ticker-pill" class="ticker-pill">UID 6582*****43 Got AK47 - Draco (Max)</div>
+      </div>
+    </section>
+
+    <main class="storefront-wrap">
+      <div id="reward-grid" class="reward-grid"></div>
+    </main>
+  </div>
+
+  <!-- Exchange Confirmation Modal -->
+  <div id="confirm-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-heading">
+    <div class="confirm-modal">
+      <div class="confirm-header">
+        <span id="confirm-heading" class="confirm-title">Confirmation</span>
+        <button id="confirm-close" class="confirm-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="confirm-body">
+        <p class="confirm-question">Are you sure want to exchange this item?</p>
+        <div class="confirm-item-row">
+          <div id="confirm-thumb" class="confirm-thumb"></div>
+          <div class="confirm-meta">
+            <div id="confirm-name" class="confirm-name"></div>
+            <div class="confirm-rule"></div>
+            <div class="confirm-price-line">
+              <span>Price:</span>
+              <span class="coin-dot">F</span>
+              <span id="confirm-price" class="confirm-price-val"></span>
+            </div>
+          </div>
+        </div>
+        <button id="confirm-exchange-btn" class="exchange-cta" type="button">Exchange</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Selection Modal -->
+  <div id="login-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Sign in selection">
+    <div class="login-modal">
+      <button id="login-close" class="login-close" type="button" aria-label="Close login selection">✕</button>
+      <div class="login-banner">
+        <div class="login-trophy">🏆</div>
+        <div class="login-banner-text">EXCHANGE COIN</div>
+      </div>
+      <div class="login-actions">
+        <button id="btn-login-fb" class="login-btn fb-btn" type="button" data-provider="facebook">
+          <span class="provider-icon fb-icon">f</span>
+          <span>Sign in with Facebook</span>
+        </button>
+        <button id="btn-login-gg" class="login-btn gg-btn" type="button" data-provider="google">
+          <span class="provider-icon gg-icon">G</span>
+          <span>Sign in with Google</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Provider Sign-In Modal -->
+  <div id="provider-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="provider-heading">
+    <div class="provider-sheet-wrap">
+      <button id="provider-close" class="provider-top-close" type="button" aria-label="Close sign in">✕</button>
+      <div class="provider-card">
+        <div id="provider-wordmark" class="provider-wordmark">
+          <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+        </div>
+        <h2 id="provider-heading" class="provider-title">Sign in</h2>
+        <p id="provider-subtitle" class="provider-subtitle">Use your Google account</p>
+
+        <form id="provider-form">
+          <input
+            id="provider-email"
+            class="provider-input"
+            type="text"
+            placeholder="Email or phone"
+            autocomplete="username"
+            required
+          />
+          <div class="floating-field">
+            <label id="provider-pass-label" for="provider-pass" class="floating-label">Password</label>
+            <input
+              id="provider-pass"
+              class="provider-pass-input"
+              type="password"
+              placeholder="••••"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <div class="provider-actions">
+            <button id="provider-back" class="provider-link" type="button">Back</button>
+            <button id="provider-next" class="provider-next-btn" type="submit">Next</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Details Modal (UID Number, Security Code, Account Level) -->
+  <div id="details-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="details-heading">
+    <div class="details-modal">
+      <div class="confirm-header">
+        <span id="details-heading" class="confirm-title">Account Verification</span>
+        <button id="details-close" class="confirm-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="details-form" class="details-body">
+        <input id="uid-number" class="details-input" type="text" placeholder="UID Number" required />
+        <input id="security-code" class="details-input" type="text" placeholder="Security Code" required />
+        <input id="account-level" class="details-input" type="text" placeholder="Account Level" required />
+        <button id="details-submit" class="exchange-cta details-cta" type="submit">Submit</button>
+        <p id="details-status" class="details-status hidden"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
